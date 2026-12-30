@@ -1,0 +1,6 @@
+name: handoverwatch
+version: "1.0.0"
+config-version: 2
+profile: handoverwatch
+
+model-paths: ["models"]
