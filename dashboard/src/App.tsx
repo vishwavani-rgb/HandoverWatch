@@ -27,15 +27,24 @@ function App() {
       <header>
         <div>
           <h1>HandoverWatch</h1>
-          <p>Delivery Truth Engine � Logistics Monitoring</p>
+          <p>Delivery Truth Engine — Logistics Monitoring</p>
         </div>
-        <span className="live">? API Dashboard</span>
+        <span className="live">● API Dashboard</span>
       </header>
 
       <section className="cards">
-        <article><p>Total Deliveries</p><h2>{summary.total_deliveries}</h2></article>
-        <article><p>ML Anomalies</p><h2>{summary.anomalies}</h2></article>
-        <article><p>High Risk</p><h2>{summary.high_risk}</h2></article>
+        <article>
+          <p>Total Deliveries</p>
+          <h2>{summary.total_deliveries}</h2>
+        </article>
+        <article>
+          <p>ML Anomalies</p>
+          <h2>{summary.anomalies}</h2>
+        </article>
+        <article>
+          <p>High Risk</p>
+          <h2>{summary.high_risk}</h2>
+        </article>
       </section>
 
       <section className="panel">
@@ -59,14 +68,17 @@ function App() {
                   <td>{item.delivery_status}</td>
                   <td>{item.risk_score}</td>
                   <td>{item.risk_level}</td>
-                  <td><span className="flag">{item.ml_verdict}</span></td>
+                  <td>
+                    <span className="flag">{item.ml_verdict}</span>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </section>
-      <footer>HandoverWatch � Prototype using synthetic delivery data</footer>
+
+      <footer>HandoverWatch — Prototype using synthetic delivery data</footer>
     </main>
   );
 }

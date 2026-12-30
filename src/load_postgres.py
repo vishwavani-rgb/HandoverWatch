@@ -1,4 +1,4 @@
-import os
+﻿import os
 import pandas as pd
 import psycopg2
 from dotenv import load_dotenv
@@ -13,7 +13,7 @@ conn = psycopg2.connect(
     password=os.getenv("DB_PASSWORD")
 )
 
-df = pd.read_csv("data/raw/deliveries.csv")
+df = pd.read_csv("data/processed/kafka_deliveries.csv")
 
 with conn.cursor() as cur:
     cur.execute("""
@@ -31,15 +31,23 @@ with conn.cursor() as cur:
         )
     """)
 
-    cur.execute("TRUNCATE TABLE deliveries")
-
     for _, row in df.iterrows():
         cur.execute("""
             INSERT INTO deliveries VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+            ON CONFLICT (delivery_id) DO UPDATE SET
+                customer_id = EXCLUDED.customer_id,
+                delivery_status = EXCLUDED.delivery_status,
+                gps_match = EXCLUDED.gps_match,
+                proof_of_delivery = EXCLUDED.proof_of_delivery,
+                duplicate_event = EXCLUDED.duplicate_event,
+                customer_confirmed = EXCLUDED.customer_confirmed,
+                delivery_distance_km = EXCLUDED.delivery_distance_km,
+                risk_score = EXCLUDED.risk_score,
+                risk_level = EXCLUDED.risk_level
         """, tuple(row))
 
 conn.commit()
 conn.close()
 
-print("PostgreSQL loading completed!")
-print("Records loaded:", len(df))
+print("Kafka to PostgreSQL loading completed!")
+print("Records processed:", len(df))
